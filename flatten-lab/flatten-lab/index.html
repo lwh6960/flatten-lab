@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>攤平｜文件掃描校正與影像處理工具</title>
+<meta name="description" content="把拍歪的文件攤平成正面，並提供邊緣偵測、二值化、形態學、顏色分割等影像處理功能。圖片只在你的瀏覽器裡處理。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231d5a4c'/%3E%3Cpath d='M9 6l15 3-3 18L6 24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>攤平</h1>
+    <p>把拍歪的文件拉正，再把影像處理乾淨</p>
+  </div>
+  <div class="inputs">
+    <label class="btn primary" for="file">上傳圖片</label>
+    <input id="file" type="file" accept="image/*">
+    <button class="btn" id="camera" type="button">開啟攝影機</button>
+    <div class="samples" id="samples" role="group" aria-label="範例圖片"><span>範例</span></div>
+  </div>
+</header>
+
+<main>
+  <nav class="tools" id="tools" aria-label="影像處理功能"></nav>
+
+  <section class="mat" id="mat" aria-label="處理前後對照">
+    <div class="empty" id="empty">
+      <h2>先放一張圖片上來</h2>
+      <p>把圖片拖到這裡、按上方的「上傳圖片」，或直接點一張範例。圖片只在你的瀏覽器裡處理，不會上傳到任何伺服器。</p>
+    </div>
+    <div class="pair" id="pair" hidden>
+      <figure>
+        <figcaption>處理前</figcaption>
+        <div class="stage">
+          <canvas id="before" aria-label="處理前的圖片"></canvas>
+          <svg id="corners" hidden aria-label="文件四個角"><polygon></polygon></svg>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>處理後</figcaption>
+        <div class="stage"><canvas id="after" aria-label="處理後的圖片"></canvas></div>
+      </figure>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="shoot" type="button" hidden>拍下這張</button>
+      <button class="btn primary" id="save" type="button">下載結果</button>
+      <button class="btn" id="chain" type="button">用結果繼續處理</button>
+      <button class="btn" id="undo" type="button" disabled>上一步</button>
+      <p class="status" id="status" aria-live="polite">尚未載入圖片</p>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section>
+      <h2 id="toolName"></h2>
+      <p id="toolHint"></p>
+      <form id="params"></form>
+      <button class="btn small" id="reset" type="button">恢復預設參數</button>
+    </section>
+    <section>
+      <h3>灰階直方圖</h3>
+      <canvas id="hist" width="560" height="200" aria-label="處理前後的灰階直方圖"></canvas>
+      <p class="legend"><span class="k before"></span>處理前<span class="k after"></span>處理後</p>
+    </section>
+    <section>
+      <h3>原理</h3>
+      <p id="theory"></p>
+    </section>
+  </aside>
+</main>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+<video id="video" playsinline muted hidden></video>
+<noscript>這個程式需要啟用 JavaScript 才能執行。</noscript>
+
+<script src="js/filters.js"></script>
+<script src="js/scanner.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
